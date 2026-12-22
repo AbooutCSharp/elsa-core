@@ -1,3 +1,10 @@
+## Fork 同步记录 · 2026-12-22
+
+- 同步前的 Fork 提交为 [`f8fb7151fc56158df86c99396c8c2541e47a9d2a`](https://github.com/elsa-workflows/elsa-core/commit/f8fb7151fc56158df86c99396c8c2541e47a9d2a)。
+- 当前基于正式发布版 3.9.0，对应提交为 [`6436609a1a3874d3fea7ccf690897792f5a1f702`](https://github.com/elsa-workflows/elsa-core/commit/6436609a1a3874d3fea7ccf690897792f5a1f702)。
+
+----
+
 # Elsa Workflows
 
 ![Elsa Workflows](./design/elsa-workflows-workflow-engine-for-dotnet.png)
