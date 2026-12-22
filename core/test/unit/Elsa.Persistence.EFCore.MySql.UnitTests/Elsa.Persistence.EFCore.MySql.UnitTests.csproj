@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- Pomelo / Elsa.Persistence.EFCore.MySql target net8/net9, not net10. -->
+        <TargetFramework>net9.0</TargetFramework>
+        <!-- ubuntu-latest installs only the 10.x SDK/runtime; roll forward so testhost can execute. -->
+        <RollForward>LatestMajor</RollForward>
+        <Include>[Elsa.Persistence.EFCore.MySql]*</Include>
+        <Threshold>0</Threshold>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Include="..\Elsa.Persistence.EFCore.UnitTests\MigrationScriptGenerator.cs" Link="MigrationScriptGenerator.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\src\modules\Elsa.Persistence.EFCore.MySql\Elsa.Persistence.EFCore.MySql.csproj" />
+        <ProjectReference Include="..\..\..\src\modules\Elsa.Secrets.Persistence.EFCore.MySql\Elsa.Secrets.Persistence.EFCore.MySql.csproj" />
+    </ItemGroup>
+
+</Project>

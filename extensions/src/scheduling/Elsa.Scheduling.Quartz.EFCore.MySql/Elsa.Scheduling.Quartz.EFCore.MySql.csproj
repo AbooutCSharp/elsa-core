@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Description>
+            Provides EF Core migrations for Quartz.NET.
+        </Description>
+        <PackageTags>elsa extension module scheduling quartz ef core migrations</PackageTags>
+        <!-- Pomelo has no EF Core 10 build yet, so the MySQL providers ship net9.0 only (see build/MySqlNet10Guard.targets). -->
+        <TargetFrameworks>net9.0</TargetFrameworks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AppAny.Quartz.EntityFrameworkCore.Migrations.MySql" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+        <PackageReference Include="MySqlConnector" />
+        <PackageReference Include="Quartz.Serialization.Json" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Elsa.Scheduling.Quartz/Elsa.Scheduling.Quartz.csproj" />
+    </ItemGroup>
+
+    <ItemGroup Label="Elsa" Condition="'$(UseProjectReferences)' == 'true'">
+        <ProjectReference Include="../../../../core/src/modules/Elsa.Persistence.EFCore.Common/Elsa.Persistence.EFCore.Common.csproj" />
+    </ItemGroup>
+
+    <ItemGroup Label="Elsa" Condition="'$(UseProjectReferences)' != 'true'">
+        <ProjectReference Include="../../../../core/src/modules/Elsa.Persistence.EFCore.Common/Elsa.Persistence.EFCore.Common.csproj" />
+    </ItemGroup>
+
+    <!-- net10.0 consumers get a build error instead of a net9.0 asset; see build/MySqlNet10Guard.targets. -->
+    <ItemGroup>
+        <None Include="$(MSBuildThisFileDirectory)../../../../build/MySqlNet10Guard.targets" Pack="true" PackagePath="buildTransitive/net10.0/$(MSBuildProjectName).targets" Visible="false" />
+    </ItemGroup>
+
+</Project>

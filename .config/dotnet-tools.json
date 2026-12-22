@@ -3,9 +3,16 @@
   "isRoot": true,
   "tools": {
     "dotnet-ef": {
-      "version": "9.0.11",
+      "version": "10.0.14",
       "commands": [
         "dotnet-ef"
+      ],
+      "rollForward": false
+    },
+    "dotnet-affected": {
+      "version": "7.0.1",
+      "commands": [
+        "dotnet-affected"
       ],
       "rollForward": false
     }
